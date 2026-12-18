@@ -38,6 +38,8 @@ public class Main {
                     gestionnaire.afficherEleves();
                     break;
                 case 4:
+                    gestionnaire.afficherStatistiques();
+                    break;
                 case 5:
                 case 6:
                     System.out.println("Fonctionnalite a venir.");
