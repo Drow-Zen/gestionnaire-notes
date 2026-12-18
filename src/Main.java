@@ -7,6 +7,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        GestionnaireNotes gestionnaire = new GestionnaireNotes();
         int choix;
 
         do {
@@ -15,8 +16,27 @@ public class Main {
 
             switch (choix) {
                 case 1:
+                    System.out.print("Nom de l'eleve : ");
+                    String nom = sc.nextLine();
+                    if (gestionnaire.ajouterEleve(nom)) {
+                        System.out.println("Eleve ajoute.");
+                    } else {
+                        System.out.println("Nom vide ou eleve deja existant.");
+                    }
+                    break;
                 case 2:
+                    System.out.print("Nom de l'eleve : ");
+                    String nomEleve = sc.nextLine();
+                    double note = lireNote(sc, "Note (0 a 20) : ");
+                    if (gestionnaire.ajouterNote(nomEleve, note)) {
+                        System.out.println("Note ajoutee.");
+                    } else {
+                        System.out.println("Eleve introuvable ou note invalide.");
+                    }
+                    break;
                 case 3:
+                    gestionnaire.afficherEleves();
+                    break;
                 case 4:
                 case 5:
                 case 6:
@@ -53,6 +73,19 @@ public class Main {
             String ligne = sc.nextLine().trim();
             try {
                 return Integer.parseInt(ligne);
+            } catch (NumberFormatException e) {
+                System.out.println("Veuillez entrer un nombre.");
+            }
+        }
+    }
+
+    /** Lit une note ; accepte la virgule ou le point (12,5 ou 12.5). */
+    private static double lireNote(Scanner sc, String message) {
+        while (true) {
+            System.out.print(message);
+            String ligne = sc.nextLine().trim().replace(',', '.');
+            try {
+                return Double.parseDouble(ligne);
             } catch (NumberFormatException e) {
                 System.out.println("Veuillez entrer un nombre.");
             }
