@@ -1,0 +1,5 @@
+# Fichiers créés à la compilation
+*.class
+
+# Fichier de sauvegarde des notes
+notes.csv
