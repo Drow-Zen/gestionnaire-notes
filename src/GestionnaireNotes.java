@@ -1,3 +1,8 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -90,6 +95,53 @@ public class GestionnaireNotes {
             System.out.printf("%d. %-12s %.2f%n", rang, e.getNom(), e.moyenne());
             rang++;
         }
+    }
+
+    /**
+     * Sauvegarde les eleves dans un fichier CSV : une ligne par eleve,
+     * par exemple "Alice;15.0;17.5".
+     * @return true si la sauvegarde a reussi
+     */
+    public boolean sauvegarder(String fichier) {
+        try (PrintWriter out = new PrintWriter(new FileWriter(fichier))) {
+            for (Eleve e : eleves) {
+                StringBuilder ligne = new StringBuilder(e.getNom());
+                for (double n : e.getNotes()) {
+                    ligne.append(';').append(n);
+                }
+                out.println(ligne);
+            }
+            return true;
+        } catch (IOException ex) {
+            return false;
+        }
+    }
+
+    /**
+     * Recharge les eleves depuis un fichier CSV (remplace la liste actuelle).
+     * @return true si le chargement a reussi
+     */
+    public boolean charger(String fichier) {
+        List<Eleve> lus = new ArrayList<>();
+        try (BufferedReader in = new BufferedReader(new FileReader(fichier))) {
+            String ligne;
+            while ((ligne = in.readLine()) != null) {
+                if (ligne.isBlank()) {
+                    continue;
+                }
+                String[] morceaux = ligne.split(";");
+                Eleve e = new Eleve(morceaux[0]);
+                for (int i = 1; i < morceaux.length; i++) {
+                    e.ajouterNote(Double.parseDouble(morceaux[i]));
+                }
+                lus.add(e);
+            }
+        } catch (IOException | NumberFormatException ex) {
+            return false;
+        }
+        eleves.clear();
+        eleves.addAll(lus);
+        return true;
     }
 
     /** Affiche chaque eleve avec ses notes et sa moyenne. */

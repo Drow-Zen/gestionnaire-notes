@@ -5,6 +5,9 @@ import java.util.Scanner;
  */
 public class Main {
 
+    /** Fichier utilise pour la sauvegarde et le chargement. */
+    private static final String FICHIER = "notes.csv";
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         GestionnaireNotes gestionnaire = new GestionnaireNotes();
@@ -41,8 +44,18 @@ public class Main {
                     gestionnaire.afficherStatistiques();
                     break;
                 case 5:
+                    if (gestionnaire.sauvegarder(FICHIER)) {
+                        System.out.println("Donnees sauvegardees dans " + FICHIER + ".");
+                    } else {
+                        System.out.println("Erreur pendant la sauvegarde.");
+                    }
+                    break;
                 case 6:
-                    System.out.println("Fonctionnalite a venir.");
+                    if (gestionnaire.charger(FICHIER)) {
+                        System.out.println("Donnees chargees depuis " + FICHIER + ".");
+                    } else {
+                        System.out.println("Fichier introuvable ou illisible.");
+                    }
                     break;
                 case 0:
                     System.out.println("Au revoir !");
